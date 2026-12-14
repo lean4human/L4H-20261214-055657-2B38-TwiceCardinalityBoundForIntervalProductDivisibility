@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于零时蕴含的前件不成立，符合原文最大输入需要存在的范围。n 等于一时仍须满足命题。",
+      "clause": "positive_input_count",
+      "conclusion": "每个正 n 都须得到统一的至多 2n 上界，见证集合可随输入集合和区间起点变化。",
+      "definitions": "n 对应原刊严格递增序列的长度，后续以集合基数恢复这个长度，与把序列按升序列出等价。",
+      "dependencies": "此处只用自然数及严格序。正性与 A.card = n 一起保证 A 非空，供区间长度的最大值使用。",
+      "hypotheses": "自然数上的 0 < n 正好表示正整数。原刊记载最大输入 aₙ，这要求序列至少有一项。",
+      "nonvacuity": "对每个正 n，集合 {2,…,n+1} 和起点 1 是合法参数，因此没有任何正 n 因输入域为空而被略过。",
+      "quantifiers": "最外层全称量化自然数 n，正性条件生效后仍须对每个合法输入集合和区间起点给出结论。",
+      "scope_and_credit": "Erdős 1992 年第 34 页给出输入的规模，第 35 页精确上界对所有正 n 提问。渐近悬赏另有起算阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小值 2 可以出现，0 和 1 由下界排除。集合可包含共享质因子的不同输入，例如 6 和 10。",
+      "clause": "distinct_inputs_and_values",
+      "conclusion": "对每个合格 A，允许在各区间分别选取 B，其乘积须吸收 A 的全部元素的乘积，选取上界取决于 n。",
+      "definitions": "Finset ℕ 的元素无重复。将 A 按严格递增顺序排列得到原刊的 a₁ 到 aₙ，反向取集合恢复 A。",
+      "dependencies": "基数由 Mathlib 的 Finset.card 表示。自然数和整数中至少为 2 的元素一一对应，因此改用 ℕ 保留了全部输入。",
+      "hypotheses": "A.card = n 固定输入个数，2 ≤ a 对每名成员逐个生效，恰好表达原刊的 1 < a₁ < ⋯ < aₙ。",
+      "nonvacuity": "A = {2,3} 在 n = 2 时满足基数和下界。以 s = 1 为起点，B = {2,3} 给出一个合法见证。",
+      "quantifiers": "固定正 n 后，逐一考察所有满足基数和元素下界的 A。内层全称条件只约束属于 A 的 a。",
+      "scope_and_credit": "1992 年第 34 页的严格排序是表达互异输入的方式，1959 年第 1 节将底层选取问题归功于 Gallai。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单元素 A = {2} 时上确界为 2，区间恰有两项。空集的上确界约定在合法输入中不会用到。",
+      "clause": "maximum_interval_length",
+      "conclusion": "上端的严格不等式 b < s + A.sup id 与下端合用，使 B 的成员落在恰好有 M 项的区间内。",
+      "definitions": "非空自然数有限集的恒等函数上确界就是集合中最大元素，对应双语题面的 M 和原刊排序末项 aₙ。",
+      "dependencies": "使用 Mathlib 的 Finset.sup 和自然数序的底元。将其解释为最大元依赖输入非空这一已给条件。",
+      "hypotheses": "n 为正且 A.card = n，保证 A 非空。所有成员至少为 2，因此得到的区间长度 M 至少为 2。",
+      "nonvacuity": "A = {2,3,4} 时 M = 4，s = 1 时区间是 {1,2,3,4}，其中 A 本身可以作为 B。",
+      "quantifiers": "最大值随当前 A 唯一确定。区间长度无独立量词，固定该 A 后每个起点使用同一个长度。",
+      "scope_and_credit": "1992 年第 34 页固定区间长度 aₙ。第 35 页另问放大这个长度以只取 n 项所需的最小因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s = 1 对应原刊 x = 0。若让 s = 0，选择 B = {0} 就总能整除且满足基数界，原刊的起点范围排除了这种情况。",
+      "clause": "positive_interval_start",
+      "conclusion": "统一的二倍数目上界适用于每一段从正起点开始且长度为 M 的区间。",
+      "definitions": "s 是区间首项。原刊以非负偏移 x 表达起点 x+1，取 s = x+1 或 x = s−1 建立双向对应。",
+      "dependencies": "自然数加法及顺序足以描述原刊的平移。只在对照原刊时用 s−1 恢复偏移，正性保证偏移非负。",
+      "hypotheses": "0 < s 恰好产生原刊 x ≥ 0 时的所有起点，允许首项为 1。题面与 Lean 同时约束区间每个成员为正。",
+      "nonvacuity": "取 A = {2}，每个 s 都给出两项区间，连续两项中必有一个偶数可单独选作 B。",
+      "quantifiers": "给定 n 和 A 后，任取正整数 s。B 在 s 之后存在量化，可以针对不同起点分别选取。",
+      "scope_and_credit": "原问第 34 页写明每个非负 x。从正首项参数化按照原刊，不依赖 E708 索引对整数区间的简写。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空 B 可写进类型，但空积为 1，而合法输入乘积至少为 2，所以空 B 无法成为实际见证。",
+      "clause": "distinct_witness",
+      "conclusion": "目标要求选择一组互异元素，其整体乘积可被输入乘积整除，见证 B 无需为各个 a 附带对应关系。",
+      "definitions": "有限集 B 对应原刊按递增顺序列出的互异区间元素。给定区间后，每个可选的不同元素子集都能表示成 Finset。",
+      "dependencies": "Mathlib 的 Finset 提供有限且无重复的见证类型。空见证的排除依赖自然数有限乘积和输入正性。",
+      "hypotheses": "见证只接受区间成员、基数上界和乘积整除三项要求。原刊的元素严格递增由集合的无重复性质编码。",
+      "nonvacuity": "n = 1、A = {2}、s = 3 时可取 B = {4}。这个实例展示 B 可依赖区间起点，亦可包含 A 以外的数。",
+      "quantifiers": "对每组合法 n、A、s 存在一个 B。紧随其后的三个条件约束同一 B，并由同一见证同时满足。",
+      "scope_and_credit": "此处对应 Erdős、Surányi 所问的整体乘积选取。1992 年同页式（2）之后讨论的是分别指定互异倍数的另一题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = s 和 b = s+M−1 均允许。b = s+M 被排除。例如 s = 3、M = 2 时只允许 3 和 4。",
+      "clause": "interval_membership",
+      "conclusion": "逐元素的两个不等式共同表达 B 是 I 的子集，并保留区间恰有 M 个连续整数的原文条件。",
+      "definitions": "自然数半开区间从 s 到 s+M，包含左端且排除右端。其成员正是列举的 s 至 s+M−1。",
+      "dependencies": "自然数的离散顺序把 b < s+M 等价为 b ≤ s+M−1。上端公式进一步依赖 A.sup id 等于 M。",
+      "hypotheses": "s 为正整数，且 M 是 A 的最大元并至少为 2。这保证端点解释无需处理零长度或截断。",
+      "nonvacuity": "s = 3、A = {2} 时 I = {3,4}，B = {4} 正好选取右端允许的最后一项。",
+      "quantifiers": "给定 B 后，对其每个成员 b 要求两端的界同时成立。区间中其余整数留作可选项。",
+      "scope_and_credit": "原刊第 34 页从 x+1 到 x+aₙ 都允许选取。Chen 第 14 版定理 1.3 使用相同端点，并增加长度下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A = {2,3} 时 n = 2 而 M = 3，四项装不进区间。若 M ≤ 2n，取整个区间就满足这一基数界。",
+      "clause": "inclusive_twice_cardinality",
+      "conclusion": "弱不等式容许基数等于 2n，也容许更少项。取统一最小保证值后，正好得到原刊的精确系数二提问。",
+      "definitions": "B.card 是不同选中整数的个数。统一上界 g(n) ≤ 2n 展开成每个实例存在一个基数至多 2n 的见证。",
+      "dependencies": "基数界使用自然数乘法与弱序。M ≤ 2n 的边界推导另用连续 M 个正整数乘积与二项式系数的恒等式。",
+      "hypotheses": "仅使用原刊对正 n、互异输入值及正起点的假设。区间长度保持 M，也包括 M 小于 2n 的实例。",
+      "nonvacuity": "短区间是实际输入。A 的互异正元素使输入乘积整除 M!，而整个区间的乘积是 M! 乘以二项式系数，故短区间可直接满足目标。",
+      "quantifiers": "界对每个合法 n、A、s 的见证 B 生效。常数 2 固定，命题中没有依赖精度的阈值或区间长度的附加门槛。",
+      "scope_and_credit": "Erdős、Surányi 的准确上界问句见 1992 年第 35 页。Chen 第 14 版定理 1.3 只覆盖 M ≥ 8n³。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时一项倍数即可。若输入共享质因子，乘积要累积全部出现的幂次，例如 {6,10} 要求所选乘积为 60 的倍数。",
+      "clause": "product_divides_product",
+      "conclusion": "wishpool_target_prop 为正向的普适存在式。证明回答可以总选到 B，否证回答存在一个允许的区间与输入组合使选取全数失败。",
+      "definitions": "Finset.prod id 给出所有成员的普通乘积。A 的乘积作除数，B 的乘积作被除数，等价于后者是前者的整数倍数。",
+      "dependencies": "Mathlib 提供自然数乘法、整除与有限集的交换乘积。原文把整数乘积称为倍数，正性使整数乘子可视为自然数。",
+      "hypotheses": "输入的成员至少为 2，区间从正整数起，因此两侧乘积都是正整数，整数整除与自然数整除在此一致。",
+      "nonvacuity": "n = 1、A = {2}、s = 3 时，B = {4} 可以，B = {3} 不可以。两例的区间和基数相同，整除条件确有作用。",
+      "quantifiers": "整除约束施加于每组合法输入所用的同一个 B。若否证全称式，就有一组合法输入使所有满足区间和基数限制的 B 都失去该整除关系。",
+      "scope_and_credit": "1992 年第 34 页明确要求目标乘积是输入乘积的倍数。1959 年定理 II 和 Chen 的部分上界沿用同一整除方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9b382453f225291e447d7a183b919d008cdac1fd15ba84abe28e72574fcb07e",
+  "repository": "lean4human/L4H-20261214-055657-2B38-TwiceCardinalityBoundForIntervalProductDivisibility",
+  "reviewer_operation": "site-review-L6bYUnUPm-tRR50-uzkGS2iG7XXCfMLyFJNTI8820kc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1992 年 Erdős 原刊第 1 节第 34 页定义问题，第 35 页在式（1）的讨论后问 g(n) ≤ 2n。固定 HAL 副本 batches/14-original-preflight/Er92c.pdf 的 SHA-256 为 2e7c2cc0b016e07364f1d5395a9b5a8a5fa46d747535aacef6b5555abf5c02e4，期刊直达页也与该副本的印刷页对应。第 34 页先写选取 g(n) 项，递增索引行尾却排成 uₙ，紧接的乘积上标仍写 g(n)。依照选取句、同段 g(3)=4、渐近下界以及 Chen 第 14 版第 2 页对短区间的明确解释，g(n) 是逐实例最少所需项数的统一上界。若所有实例都要求恰好同一个数目，取 A = {2,…,n+1} 会由区间只有 n+1 项推出该数目至多 n+1，与同节对充分大 n 的近二倍下界冲突。冻结命题将上界展开为对所有合格 n、A、s 存在基数至多 2n 的 B。其否定是同一输入域中存在一组 n、A、s，使每个符合区间和基数条件的 B 都无法完成整除，恰能回答这个单独的真假问题。渐近悬赏、最小区间放大因子和指定互异倍数各是范围不同的问法。修订 3 的目标登记和 form 均为 open-question，research-paper、number-theory、erdos-problems 与原刊和索引相符。第一条引文按期刊原刊给出 1992 年来源年份、Erdős 与 Surányi 的提问归属及准确定位。第二条引文对应 1959 年第 39 页脚注所记 Gallai 1948 年口述、第 42 页定理 II 的至多四项三元上界及第 44 页第 9 节的近二倍下界构造。所核固定副本 batches/16-original-preflight/ErSu59.pdf 的 SHA-256 为 55ef8bb6babcc240e2c8483ce68cf768a08534c41e56d3676b6013d3c95ec4b0。第三条引文的 Zenodo 第 14 版 PDF 已按固定 SHA-256 eeeb97756a70b0de6858349e404a419e53c039e47d20fd898cad634640585378 核对，记录许可为 CC0。第 3 页定理 1.3 只在 M ≥ 8n³ 时给二倍上界，结合取全段处理 M ≤ 2n，未被这两项论证覆盖的区间为 2n < M < 8n³。第 37 页推论 17.2 的全区间上界为 12n，第 40 页记载相应 Lean 定理 Erdos708H97.g_le_12n 已由该工作核验。第 41 页推论 18.2 的全区间书面上界为 11n，第 43 页说明第 18 节尚未形式化。已核查来源未提供整个精确目标的证明或反例，三条引文的现有角色与范围相符。本站的准入与 proved 或 disproved 状态仍需相应的本站正式验收证据。https://hrj.episciences.org/125/pdf#page=2 https://users.renyi.hu/~p_erdos/1959-07.pdf#page=6 https://doi.org/10.5281/zenodo.22660853 https://www.erdosproblems.com/708",
+  "source_digest": "0f5e7cf6b40f0341bd11fc8d9561ae1e989b78e6a9e9bd082794c4f41f65e464",
+  "target_id": "proposition"
+}
