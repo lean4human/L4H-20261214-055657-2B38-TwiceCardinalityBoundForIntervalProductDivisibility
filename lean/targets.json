@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "774e14373264c7e55d4d94d7fabe5c6f62f5413b96436ae802fb6c7bf0ae4380",
-      "source": {
-        "revision": "fd041fda69f85d3264bde41ddbbe2dab514dd222",
-        "path": "README.md",
-        "sha256": "0f5e7cf6b40f0341bd11fc8d9561ae1e989b78e6a9e9bd082794c4f41f65e464",
-        "authors": [
-          "Paul Erdős",
-          "János Surányi"
-        ],
-        "locator": "Some of my forgotten problems in number theory, section 1, pp. 34–35. The exact factor-two question follows the discussion of equation (1) on p. 35.",
-        "prior_credit": "Tibor Gallai posed the underlying selection problem, according to section 1 and its first footnote in the 1959 paper by Paul Erdős and János Surányi. Their Theorem II settles the upper bound for three inputs, and section 9 gives a lower-bound construction approaching the factor of two. Erdős records the exact factor-two question in the 1992 paper as a question he and Surányi asked."
-      },
       "reading": {
         "en": {
           "statement": "For every choice of $n$, $A$, and $s$ satisfying the assumptions, does there exist a set $B$ of pairwise distinct members of $I$ such that $|B|\\le 2n$ and\n$$\n\\prod_{a\\in A} a \\mid \\prod_{b\\in B} b\\,?\n$$",
@@ -36,7 +23,44 @@
           "title": "连续整数区间乘积整除的二倍选取上界",
           "value": "形式化命题固定普适的二倍上界，并明确每个合法区间内所选集合的大小和乘积整除条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空 A 被正基数排除，空 B 的乘积 1 不能满足整除。半开右端对应题面最后一项 s+M−1。短区间 M ≤ 2n 可取全段，因为输入乘积整除 M!，全段乘积是 M! 与一个二项式系数的积。",
+        "correspondence": {
+          "conclusion": "每组合法输入存在同一个互异集合 B，满足区间内选取、基数至多 2n、输入乘积整除所选乘积。正向证明给出普适保证，否证则给出一组输入，任意区间内至多 2n 项的选取都失败。",
+          "correspondence": "管理回读与冻结稿的中英文题名、来源、假设和题面逐字对应。指定 KaTeX 0.19.1 以严格模式分别解析两种语言各 7 处题面公式和 9 处假设公式，MathML 的区间端点、最大值、上下标、基数不等号及整除方向与冻结 Lean 一致。",
+          "definitions": "按升序枚举输入 Finset 得到原刊的严格递增序列，A.sup id 等于非空 A 的最大元。原刊偏移 x 与首项 s 满足 s = x+1，区间在 Lean 中写成 s ≤ b < s+M。",
+          "hypotheses": "全部正 n、每个含 n 个不同且至少为 2 的整数的 A、每个正起点 s 都在范围内。取正整数的自然数表示保留原刊指定的输入和所有区间成员。",
+          "reviewer": "site-review-L6bYUnUPm-tRR50-uzkGS2iG7XXCfMLyFJNTI8820kc",
+          "scope": "原刊同句另有渐近系数二提问，后续悬赏明确针对充分大的 n 的渐近问法。精确上界成立会推出该渐近界，精确上界的单个反例仍可与渐近界相容。原刊另问的最小区间放大因子，以及为每个输入指定不同倍数的 E709，均有各自的范围。https://hrj.episciences.org/125/pdf#page=2",
+          "source_statement": "Erdős 的 1992 年期刊版第 1 节第 34 页定义 g(n)，第 35 页在式（1）的论述后问“or perhaps even g(n) ≤ 2n”。期刊 PDF 第 2 页直达问句，含封面的固定 HAL 副本该问句在 PDF 第 3 页。https://hrj.episciences.org/125/pdf#page=2"
+        },
+        "dependencies": "冻结文件只导入 Mathlib，声明本身是闭合 Prop。Finset 的基数、上确界、有限乘积和自然数整除均是标准定义。此次作源码与文献对应核读。站内目标准入与后续解答验收由对应题仓、PR、固定提交的必需 CI 及同次运行和尝试的产物确认。",
+        "domains": "n、输入成员、区间起点和选取元素均在 ℕ 上。0 < n、2 ≤ a、0 < s 共同还原正整数域。两个 Finset 表达两类互异集合，乘积在自然数与整数中的整除含义一致。",
+        "evidence": {
+          "audit_sha256": "e1bc999dbea5b84c45a334a26668484b59386f8c8828b48b0e1ea88e9a15e459",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9b382453f225291e447d7a183b919d008cdac1fd15ba84abe28e72574fcb07e"
+        },
+        "nonvacuity": "任意正 n 都可取 A = {2,…,n+1} 及 s = 1，且 B = A 为该组参数的见证。n = 1 时任意起点的长度 a 区间内有 a 的倍数。",
+        "preparer": "site-publication-fd041fda69f85d3264bde41ddbbe2dab514dd222",
+        "reviewer": "site-review-L6bYUnUPm-tRR50-uzkGS2iG7XXCfMLyFJNTI8820kc",
+        "source_sha256": "0f5e7cf6b40f0341bd11fc8d9561ae1e989b78e6a9e9bd082794c4f41f65e464",
+        "target_digest": "774e14373264c7e55d4d94d7fabe5c6f62f5413b96436ae802fb6c7bf0ae4380"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "János Surányi"
+        ],
+        "locator": "Some of my forgotten problems in number theory, section 1, pp. 34–35. The exact factor-two question follows the discussion of equation (1) on p. 35.",
+        "path": "README.md",
+        "prior_credit": "Tibor Gallai posed the underlying selection problem, according to section 1 and its first footnote in the 1959 paper by Paul Erdős and János Surányi. Their Theorem II settles the upper bound for three inputs, and section 9 gives a lower-bound construction approaching the factor of two. Erdős records the exact factor-two question in the 1992 paper as a question he and Surányi asked.",
+        "revision": "fd041fda69f85d3264bde41ddbbe2dab514dd222",
+        "sha256": "0f5e7cf6b40f0341bd11fc8d9561ae1e989b78e6a9e9bd082794c4f41f65e464"
+      },
+      "state": "ready",
+      "target_digest": "774e14373264c7e55d4d94d7fabe5c6f62f5413b96436ae802fb6c7bf0ae4380"
     }
   }
 }
