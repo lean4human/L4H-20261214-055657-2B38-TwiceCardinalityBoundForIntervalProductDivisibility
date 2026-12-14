@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-055657-2B38-TwiceCardinalityBoundForIntervalProductDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "774e14373264c7e55d4d94d7fabe5c6f62f5413b96436ae802fb6c7bf0ae4380",
+      "source": {
+        "revision": "edcaf5a4d0934aeeac79c2090cda53c331ea9045",
+        "path": "README.md",
+        "sha256": "44469b4522f6e4a945f0f16e6d428ef2b75fe628e5c23db07935f5c97b0becc5",
+        "authors": [
+          "Paul Erdős",
+          "János Surányi"
+        ],
+        "locator": "Some of my forgotten problems in number theory, section 1, pp. 34–35. The exact factor-two question follows the discussion of equation (1) on p. 35.",
+        "prior_credit": "Tibor Gallai posed the underlying selection problem, according to section 1 and its first footnote in the 1959 paper by Paul Erdős and János Surányi. Their Theorem II settles the upper bound for three inputs, and section 9 gives a lower-bound construction approaching the factor of two. Erdős records the exact factor-two question in the 1992 paper as a question he and Surányi asked."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of $n$, $A$, and $s$ satisfying the assumptions, does there exist a set $B$ of pairwise distinct members of $I$ such that $|B|\\le 2n$ and\n$$\n\\prod_{a\\in A} a \\mid \\prod_{b\\in B} b\\,?\n$$",
+          "title": "The Twice-Cardinality Bound for Divisible Products in Integer Intervals",
+          "value": "The formal statement fixes the universal factor of two and specifies the size and product of the selected set for every admissible interval."
+        },
+        "zh": {
+          "statement": "对满足假设的每组 $n$、$A$ 和 $s$，是否都能从 $I$ 中选出一个由两两不同的整数构成的集合 $B$，使得 $|B|\\le 2n$，并且\n$$\n\\prod_{a\\in A} a \\mid \\prod_{b\\in B} b\n$$\n成立？",
+          "title": "连续整数区间乘积整除的二倍选取上界",
+          "value": "形式化命题固定普适的二倍上界，并明确每个合法区间内所选集合的大小和乘积整除条件。"
+        }
+      }
+    }
+  }
 }
