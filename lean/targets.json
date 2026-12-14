@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "774e14373264c7e55d4d94d7fabe5c6f62f5413b96436ae802fb6c7bf0ae4380",
       "source": {
-        "revision": "edcaf5a4d0934aeeac79c2090cda53c331ea9045",
+        "revision": "fd041fda69f85d3264bde41ddbbe2dab514dd222",
         "path": "README.md",
-        "sha256": "44469b4522f6e4a945f0f16e6d428ef2b75fe628e5c23db07935f5c97b0becc5",
+        "sha256": "0f5e7cf6b40f0341bd11fc8d9561ae1e989b78e6a9e9bd082794c4f41f65e464",
         "authors": [
           "Paul Erdős",
           "János Surányi"
